@@ -1,0 +1,124 @@
+.categories {
+  padding: 100px 0;
+  background: var(--bg-cream);
+}
+.categories-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.categories-header .section-desc {
+  margin: 0 auto;
+}
+
+/* Grid */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+/* Card */
+.cat-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+.cat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cat-img-wrap {
+  position: relative;
+  aspect-ratio: 3/2.5;
+  overflow: hidden;
+}
+.cat-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.cat-card:hover .cat-img-wrap img {
+  transform: scale(1.07);
+}
+.cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 26, 26, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.cat-card:hover .cat-overlay { opacity: 1; }
+.cat-explore {
+  color: var(--white);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.cat-body {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+  flex: 1;
+}
+.cat-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #fdf0f0;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  font-size: 1rem;
+  margin-top: 2px;
+}
+.cat-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 2px;
+}
+.cat-count {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+.cat-desc {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.55;
+}
+
+/* CTA */
+.categories-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .categories { padding: 64px 0; }
+  .categories-grid { grid-template-columns: 1fr; }
+}

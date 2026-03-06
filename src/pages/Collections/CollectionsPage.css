@@ -1,0 +1,7 @@
+.collections-page .collections {
+  background: var(--bg-cream);
+}
+.collections-page-cta {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
